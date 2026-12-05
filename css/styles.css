@@ -115,3 +115,38 @@ footer .social { margin: 0; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+.cat { position: fixed; left: 0; top: 0; width: 64px; height: 64px; z-index: 15; pointer-events: none; }
+.cat[hidden] { display: none; }
+.cat svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0 1px var(--bg)) drop-shadow(0 0 1px var(--bg)); }
+.cat .fur, .cat .paw { fill: #3a352f; }
+.cat .paw { stroke: var(--bg); stroke-width: 1; }
+.cat .pink { fill: #e2a183; }
+.cat .open ellipse { fill: var(--bg); }
+.cat .open circle { fill: var(--ink); }
+.cat .open { transform-origin: 32px 28px; animation: blink 4s infinite; }
+.cat .tail, .cat .line, .cat .shut, .cat .collar { fill: none; stroke-linecap: round; }
+.cat .tail { stroke: #3a352f; stroke-width: 6; transform-origin: 45px 54px; animation: wag 2.4s ease-in-out infinite; }
+.cat .line { stroke: #9d9488; stroke-width: 1; }
+.cat .shut { stroke: var(--bg); stroke-width: 2; display: none; }
+.cat .collar { stroke: var(--accent); stroke-width: 3.5; }
+.cat.asleep .open, .cat.purring .open { display: none; }
+.cat.asleep .shut, .cat.purring .shut { display: inline; }
+.cat.walking svg { animation: hop .32s ease-in-out infinite; }
+.cat.walking .paw.left { animation: hop .32s ease-in-out infinite; }
+.cat.walking .paw.right { animation: hop .32s .16s ease-in-out infinite; }
+.cat span { position: absolute; top: -.9rem; opacity: 0; color: var(--accent); font: italic 1rem var(--serif); white-space: nowrap; }
+.cat .zzz { left: 70%; }
+.cat .heart { left: 40%; font-style: normal; font-size: 1.3rem; }
+.cat.asleep .zzz { animation: float 2.4s ease-in-out infinite; }
+.cat.purring .heart { animation: float 1.4s ease-out; }
+.cat.purring .zzz { display: none; }
+.cat-toggle { font: inherit; background: none; border: 0; color: var(--muted); cursor: pointer; text-decoration: underline; text-underline-offset: .22em; }
+@keyframes blink { 0%, 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(.1); } }
+@keyframes wag { 50% { transform: rotate(14deg); } }
+@keyframes hop { 50% { translate: 0 -3px; } }
+@keyframes float { 30% { opacity: 1; } 100% { opacity: 0; translate: 0 -14px; } }
+@media (prefers-reduced-motion: reduce) {
+  .cat *, .cat-toggle { animation: none !important; }
+  .cat.asleep .zzz, .cat.purring .heart { opacity: 1; }
+}
